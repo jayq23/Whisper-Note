@@ -1,0 +1,108 @@
+.install-backdrop {
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 1.25rem;
+  background: rgba(37, 17, 29, 0.46);
+  backdrop-filter: blur(5px);
+  animation: install-fade-in 180ms ease-out;
+}
+
+.install-dialog {
+  width: min(100%, 390px);
+  padding: 2rem;
+  border: 1px solid rgba(112, 41, 81, 0.1);
+  border-radius: 1rem;
+  background: #fff9fc;
+  box-shadow: 0 22px 70px rgba(43, 13, 30, 0.25);
+  color: #702951;
+  text-align: center;
+  animation: install-rise-in 220ms ease-out;
+}
+
+.install-icon {
+  display: block;
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 1rem;
+  border-radius: 16px;
+}
+
+.install-eyebrow {
+  margin: 0 0 0.45rem;
+  color: #a0486e;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.install-dialog h2 {
+  margin: 0;
+  font-family: 'Fredoka', sans-serif;
+  font-size: 1.7rem;
+  line-height: 1.2;
+}
+
+.install-description,
+.install-ios-help {
+  margin: 0.65rem 0 1.35rem;
+  color: #795469;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.install-ios-help {
+  margin-top: -0.75rem;
+}
+
+.install-actions {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.install-actions button {
+  min-height: 46px;
+  border: 0;
+  border-radius: 0.65rem;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.install-primary {
+  color: white;
+  background: #bc537a;
+}
+
+.install-primary:hover {
+  background: #a94369;
+}
+
+.install-secondary {
+  color: #702951;
+  background: #f5e5ec;
+}
+
+.install-actions button:focus-visible {
+  outline: 3px solid #702951;
+  outline-offset: 3px;
+}
+
+@keyframes install-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes install-rise-in {
+  from { opacity: 0; transform: translateY(10px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .install-backdrop,
+  .install-dialog {
+    animation: none;
+  }
+}
